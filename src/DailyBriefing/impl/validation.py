@@ -4,6 +4,24 @@
 
 
 # ----------------------------------------------------------------------
+def FreezeSequence[T](instance: object, attribute: str, description: str) -> tuple[T, ...]:
+    """Require a list or tuple attribute and store it as a tuple."""
+
+    value = getattr(instance, attribute)
+
+    # A bare string would otherwise be accepted as a sequence of one-character items.
+    if type(value) not in (list, tuple):
+        msg = f"{description} must be a list or tuple, not {value!r}."
+        raise TypeError(msg)
+
+    value = tuple(value)
+
+    # Lists are converted so that frozen instances stay immutable and hashable.
+    object.__setattr__(instance, attribute, value)
+    return value
+
+
+# ----------------------------------------------------------------------
 def ValidateMinutes(description: str, value: object) -> None:
     """Require an integer of at least 1."""
 

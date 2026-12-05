@@ -9,7 +9,7 @@ lazy from collections.abc import Sequence
 from dataclasses import dataclass
 
 from DailyBriefing.loadable import Loadable
-from DailyBriefing.impl.validation import ValidateMinutes, ValidateText
+from DailyBriefing.impl.validation import FreezeSequence, ValidateMinutes, ValidateText
 
 
 # ----------------------------------------------------------------------
@@ -41,7 +41,7 @@ class Topic(Loadable):
             msg = f"{context}: weight must be positive and finite, not {self.weight}."
             raise ValueError(msg)
 
-        for term in _FreezeSequence(self, "search_terms", f"{context}: search terms"):
+        for term in FreezeSequence(self, "search_terms", f"{context}: search terms"):
             ValidateText(f"{context}: search term", term)
 
 
@@ -66,7 +66,7 @@ class Category(Loadable, nested=("topics", Topic)):
         context = f"Category '{self.name}'"
 
         ValidateMinutes(f"{context}: allotment", self.allotment_minutes)
-        topics = _FreezeSequence(self, "topics", f"{context}: topics")
+        topics = FreezeSequence(self, "topics", f"{context}: topics")
         _ValidateUnique(f"{context}: topic", [topic.name for topic in topics])
 
 
@@ -83,7 +83,7 @@ class Profile(Loadable, nested=("categories", Category)):
 
     # ----------------------------------------------------------------------
     def __post_init__(self) -> None:
-        categories = _FreezeSequence(self, "categories", "Categories")
+        categories = FreezeSequence(self, "categories", "Categories")
 
         if not categories:
             msg = "A profile must contain at least one category."
@@ -97,22 +97,6 @@ class Profile(Loadable, nested=("categories", Category)):
 
 # ----------------------------------------------------------------------
 # ----------------------------------------------------------------------
-# ----------------------------------------------------------------------
-def _FreezeSequence[T](instance: object, attribute: str, description: str) -> tuple[T, ...]:
-    value = getattr(instance, attribute)
-
-    # A bare string would otherwise be accepted as a sequence of one-character items.
-    if type(value) not in (list, tuple):
-        msg = f"{description} must be a list or tuple, not {value!r}."
-        raise TypeError(msg)
-
-    value = tuple(value)
-
-    # Lists are converted so that frozen instances stay immutable and hashable.
-    object.__setattr__(instance, attribute, value)
-    return value
-
-
 # ----------------------------------------------------------------------
 def _ValidateUnique(description: str, names: Sequence[str]) -> None:
     counts = Counter(name.casefold() for name in names)

@@ -36,7 +36,7 @@ This roadmap does not yet schedule every must-have story; those remaining are li
 | 10  | Item model and reading-time estimate with configurable speed        | F2 AC3       | Done ([#10](https://github.com/davidbrownell/DailyBriefing/pull/10)) |
 | 11  | Decision record: plug-in discovery                                  | A1           | Done ([#11](https://github.com/davidbrownell/DailyBriefing/pull/11)) |
 | 12  | Plug-in contracts with availability check; registry; `plugins list` | N1, N2       | Done ([#11](https://github.com/davidbrownell/DailyBriefing/pull/11)) |
-| 13  | Fixture finder reading candidates from a local file                 | N4           |                                                                      |
+| 13  | Fixture finder reading candidates from a local file                 | N4           | Done ([#12](https://github.com/davidbrownell/DailyBriefing/pull/12)) |
 | 14  | Fixed stand-in scorer                                               | N4 AC1       |                                                                      |
 | 15  | Naive selection: highest-scoring items up to the daily limit        | F2 AC1       |                                                                      |
 | 16  | Minimal HTML renderer: contents, reading times, item metadata       | H1, H2       |                                                                      |
