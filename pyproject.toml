@@ -32,6 +32,7 @@ dailybriefing = "DailyBriefing.__main__:app"
 fixture_finder = "DailyBriefing.plugins.fixture_finder"
 fixture_scorer = "DailyBriefing.plugins.fixture_scorer"
 html_renderer = "DailyBriefing.plugins.html_renderer"
+synced_folder_target = "DailyBriefing.plugins.synced_folder_target"
 
 [project.license]
 text = "MIT"
