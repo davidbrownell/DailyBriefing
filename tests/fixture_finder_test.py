@@ -2,6 +2,7 @@
 
 import textwrap
 
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -17,19 +18,6 @@ from DailyBriefing.profile import Topic
 # ----------------------------------------------------------------------
 _START = datetime(2026, 12, 5, tzinfo=UTC)
 _END = datetime(2026, 12, 6, tzinfo=UTC)
-
-
-# ----------------------------------------------------------------------
-def _CreateItem(title: str, published: datetime) -> Item:
-    return Item(
-        title=title,
-        summary="Summary.",
-        url="https://example.com/item",
-        published=published,
-        content="Content.",
-        media_type="text/plain",
-        reading_minutes=2,
-    )
 
 
 # ----------------------------------------------------------------------
@@ -68,10 +56,10 @@ def test_InstalledAndAvailable():
 
 
 # ----------------------------------------------------------------------
-def test_FindsItemsForTopicWithinWindow(tmp_path: Path):
+def test_FindsItemsForTopicWithinWindow(tmp_path: Path, make_item: Callable[..., Item]):
     assert _Find(tmp_path, _ITEMS) == [
-        _CreateItem("Start", _START),
-        _CreateItem("Later", datetime(2026, 12, 5, 23, 59, 59, tzinfo=UTC)),
+        make_item(title="Start", published=_START),
+        make_item(title="Later", published=datetime(2026, 12, 5, 23, 59, 59, tzinfo=UTC)),
     ]
 
 
