@@ -13,6 +13,7 @@ def test_Defaults():
     assert asdict(Settings()) == {
         "daily_limit_minutes": 60,
         "daily_limit_tolerance_percent": 5,
+        "reading_speed_words_per_minute": 238,
         "digest_retention_days": 365,
         "action_mark_validity_days": 30,
         "state_lock_timeout_seconds": 30,
@@ -41,6 +42,7 @@ def test_NonIntegerValue():
     [
         ("daily_limit_minutes", 1),
         ("daily_limit_tolerance_percent", 0),
+        ("reading_speed_words_per_minute", 1),
         ("digest_retention_days", 1),
         ("action_mark_validity_days", 1),
         ("state_lock_timeout_seconds", 1),
