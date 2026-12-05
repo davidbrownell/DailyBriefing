@@ -8,10 +8,10 @@ This roadmap does not yet schedule every must-have story; those remaining are li
 
 ## Pull request rules
 
-1. **One concern per PR:** a decision (docs), a refactor, or a behavior change. Never mixed.
+1. **One concern per PR:** a refactor or a behavior change. Never mixed.
 2. **Size:** roughly 400 changed lines or fewer, excluding tests. Larger work is split along acceptance criteria.
 3. **Traceability:** the description names the story and AC IDs it covers (e.g. US-F3 AC1).
-4. **Decisions just in time:** a component's [decision record](decisions/README.md) lands in its own docs-only PR immediately before the code that uses it.
+4. **Decisions just in time:** a component's [decision record](decisions/README.md) lands no later than the PR containing the first code that uses it; it does not need a PR of its own.
 5. **`main` always works:** CI passes, coverage stays at or above the configured threshold, and the CLI runs.
 6. **Progress tracking:** each PR sets its own row's status to `Done ([#<PR number>](https://github.com/davidbrownell/DailyBriefing/pull/<PR number>))`. The first row without a status is the next PR.
 
@@ -27,7 +27,7 @@ This roadmap does not yet schedule every must-have story; those remaining are li
 | --- | ------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------ |
 | 2   | Decision record: CLI framework                                      | A1           | Done ([#4](https://github.com/davidbrownell/DailyBriefing/pull/4)) |
 | 3   | Remove scaffolding sample files; CLI entry point with `--version`   | O1           | Done ([#5](https://github.com/davidbrownell/DailyBriefing/pull/5)) |
-| 4   | Configuration service: typed settings with documented defaults      | O4           |                                                                    |
+| 4   | Configuration service: typed settings with documented defaults      | O4           | Done ([#6](https://github.com/davidbrownell/DailyBriefing/pull/6)) |
 | 5   | Domain model (Category, Topic, Profile) with validation, no file IO | B1 AC1       |                                                                    |
 | 6   | Decision record: state store and locking                            | A1           |                                                                    |
 | 7   | Local state store with cross-process locking                        | N6, M1 AC3   |                                                                    |
