@@ -2,8 +2,11 @@
 
 import textwrap
 
+from dataclasses import dataclass
+
 import pytest
 
+from DailyBriefing.loadable import Loadable
 from DailyBriefing.plugin import hookimpl
 from DailyBriefing.plugin_registry import DiscoverPlugins
 
@@ -112,3 +115,66 @@ def test_CheckAvailabilityOfUnloadedPlugin(install_plugins):
         DiscoverPlugins().CheckAvailability("broken")
 
     assert str(exc_info.value) == "'broken' is not a loaded plug-in."
+
+
+# ----------------------------------------------------------------------
+@dataclass(frozen=True, kw_only=True)
+class _Settings(Loadable):
+    path: str = "default"
+
+
+# ----------------------------------------------------------------------
+class _Finder:
+    @hookimpl
+    def CheckAvailability(self) -> None:
+        return None
+
+    @hookimpl
+    def DeclareSettings(self) -> type[Loadable]:
+        return _Settings
+
+    @hookimpl
+    def FindItems(self, topic: object, settings: object) -> list[object]:
+        return [topic, settings]
+
+
+# ----------------------------------------------------------------------
+@pytest.mark.parametrize(
+    ("section", "expected"),
+    [
+        ({}, _Settings()),
+        ({"path": "configured"}, _Settings(path="configured")),
+    ],
+)
+def test_LoadSettings(install_plugins, section, expected):
+    install_plugins(("finder", _Finder()))
+
+    assert DiscoverPlugins().LoadSettings("finder", section) == expected
+
+
+# ----------------------------------------------------------------------
+def test_LoadSettingsWhenNoneAreDeclared(install_plugins, make_plugin):
+    install_plugins(("plugin", make_plugin(None)))
+
+    assert DiscoverPlugins().LoadSettings("plugin", {"path": "ignored"}) is None
+
+
+# ----------------------------------------------------------------------
+def test_CallHookPassesOnlyTheArgumentsTheImplementationAccepts(install_plugins):
+    install_plugins(("finder", _Finder()))
+
+    result = DiscoverPlugins().CallHook(
+        "finder", "FindItems", topic="topic", start=1, end=2, settings="settings"
+    )
+
+    assert result == ["topic", "settings"]
+
+
+# ----------------------------------------------------------------------
+def test_CallHookNotImplemented(install_plugins, make_plugin):
+    install_plugins(("plugin", make_plugin(None)))
+
+    with pytest.raises(ValueError) as exc_info:
+        DiscoverPlugins().CallHook("plugin", "FindItems")
+
+    assert str(exc_info.value) == "'plugin' does not implement FindItems."

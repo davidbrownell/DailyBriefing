@@ -202,6 +202,7 @@ name = "dailybriefing"
 version = "0.0.0"
 source = { editable = "." }
 dependencies = [
+    { name = "dbrownell-common" },
     { name = "pluggy" },
     { name = "pyyaml" },
     { name = "typer" },
@@ -221,6 +222,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "dbrownell-common", specifier = ">=0.18.1" },
     { name = "pluggy", specifier = ">=1.7.0" },
     { name = "pyyaml", specifier = ">=6.0.4" },
     { name = "typer", specifier = ">=0.29.3" },

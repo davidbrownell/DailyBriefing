@@ -21,7 +21,10 @@ class Loadable:
 
     # ----------------------------------------------------------------------
     def __init_subclass__(cls, *, nested: tuple[str, type[Loadable]] | None = None, **kwargs: object) -> None:
-        """`nested` names the field that holds a list of items, and the type of those items."""
+        """`nested` names the field that holds a list of items, and the type of those items.
+
+        Fields typed as a single `Loadable` are built from mappings without being named here.
+        """
 
         super().__init_subclass__(**kwargs)
 
@@ -99,15 +102,20 @@ def _Build[T: Loadable](cls: type[T], values: object, location: str) -> T:
         raise ValueError(msg)
 
     arguments = dict(values)
+    prefix = f"{location}." if location else ""
+
+    # Other types are left for the class's own validation to reject.
+    for field in fields(cls):
+        value = arguments.get(field.name)
+        if isinstance(field.type, type) and issubclass(field.type, Loadable) and isinstance(value, dict):
+            arguments[field.name] = _Build(field.type, value, f"{prefix}{field.name}")
 
     nested = _NESTED.get(cls)
     if nested is not None:
         name, item_cls = nested
         items = arguments.get(name)
 
-        # Other types are left for the class's own validation to reject.
         if isinstance(items, list):
-            prefix = f"{location}." if location else ""
             arguments[name] = [
                 _Build(item_cls, item, f"{prefix}{name}[{index}]") for index, item in enumerate(items)
             ]
