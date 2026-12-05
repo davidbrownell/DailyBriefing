@@ -45,22 +45,24 @@ flowchart TD
 
 ### 3.2 Plug-in types
 
-| Type                | Responsibility                                                                                       | Used per run                    | Stories                |
-| ------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------- | ---------------------- |
-| **Finder**          | Returns candidate items for a topic within a time window.                                            | Every enabled and available one | C1, C2, C3, G1, G2, G3 |
-| **Renderer**        | Produces one output format from a selected digest, including every action mark the format can carry. | Every configured one            | H1–H4, J1              |
-| **Delivery target** | Moves rendered output to a device or location.                                                       | Every configured one            | I1, I2                 |
-| **Collector**       | Retrieves feedback events not seen before from one source.                                           | Every enabled and available one | J2, J5, K1–K4          |
-| **Scorer**          | Scores candidates. Rule-based and AI-based implementations; a fixed stand-in for tests.              | One, chosen by configuration    | F1, M4 AC2, N4         |
-| **AI provider**     | Model access for plug-ins and front ends that need it, such as the AI-based scorer.                  | One, chosen by configuration    | A2 AC2, O2             |
-| **Text extractor**  | Turns a fetched page into clean, full text with relevant images.                                     | One, chosen by configuration    | E2                     |
-| **Notifier**        | Reports a failed build or failed delivery.                                                           | Every configured one            | L5                     |
+| Type                | Responsibility                                                                                                                 | Used per run                    | Stories                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- | ---------------------- |
+| **Finder**          | Returns candidate items for a topic within a time window.                                                                      | Every enabled and available one | C1, C2, C3, G1, G2, G3 |
+| **Renderer**        | Produces one output format from a selected digest, handling each item's media type and every action mark the format can carry. | Every configured one            | H1–H4, J1              |
+| **Delivery target** | Moves rendered output to a device or location.                                                                                 | Every configured one            | I1, I2                 |
+| **Collector**       | Retrieves feedback events not seen before from one source.                                                                     | Every enabled and available one | J2, J5, K1–K4          |
+| **Scorer**          | Scores candidates. Rule-based and AI-based implementations; a fixed stand-in for tests.                                        | One, chosen by configuration    | F1, M4 AC2, N4         |
+| **AI provider**     | Model access for plug-ins and front ends that need it, such as the AI-based scorer.                                            | One, chosen by configuration    | A2 AC2, O2             |
+| **Text extractor**  | Turns a fetched page into clean content in its original media type, with relevant images and an estimated reading time.        | One, chosen by configuration    | E2, F2 AC3             |
+| **Notifier**        | Reports a failed build or failed delivery.                                                                                     | Every configured one            | L5                     |
 
 Every plug-in contract includes:
 
 - An **availability check**, run before each use (US-N1 AC2, US-I2 AC1, US-K1 AC1).
 - A **declaration** of its configuration settings and credential needs (US-N1 AC2).
 - A **contract version**; breaking changes come with migration notes (US-N3).
+
+Items keep their content in its original format, labeled with a media type, so new formats need no core change.
 
 A plug-in that needs another plug-in type (e.g. the AI-based scorer needs an AI provider) receives it from the core through its contract, never by importing it, so either can be replaced on its own.
 
@@ -75,7 +77,7 @@ flowchart TD
     A[Load profile + run overrides] --> B[Sync feedback - §4.2]
     B --> C[Find candidates per topic]
     C --> D[Filter: blocked domains, seen items, site rules]
-    D --> E[Extract full text]
+    D --> E[Extract content]
     E --> F[Merge near-duplicates]
     F --> G[Score]
     G --> H[Select within allotments and limit]

@@ -23,6 +23,9 @@ class Settings(Loadable):
     daily_limit_tolerance_percent: int = _Setting(5, 0)
     """How far a digest may exceed the daily limit."""  # (US-F2 AC2).
 
+    reading_speed_words_per_minute: int = _Setting(238, 1)
+    """Speed used for reading-time estimates; the default is the average adult rate for non-fiction."""  # (US-F2 AC3).
+
     digest_retention_days: int = _Setting(365, 1)
     """How long digests are kept."""  # (US-H5 AC1).
 
