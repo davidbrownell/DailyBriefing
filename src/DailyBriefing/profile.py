@@ -1,6 +1,6 @@
 # noqa: CPY001
 
-"""The reader's interests as categories and topics, without file IO (US-B1)."""
+"""The reader's interests as categories and topics (US-B1)."""
 
 import math
 
@@ -8,10 +8,12 @@ from collections import Counter
 lazy from collections.abc import Sequence
 from dataclasses import dataclass
 
+from DailyBriefing.impl.loadable import Loadable
+
 
 # ----------------------------------------------------------------------
 @dataclass(frozen=True, kw_only=True)
-class Topic:
+class Topic(Loadable):
     """A specific interest within a category."""
 
     name: str
@@ -44,7 +46,7 @@ class Topic:
 
 # ----------------------------------------------------------------------
 @dataclass(frozen=True, kw_only=True)
-class Category:
+class Category(Loadable, nested=("topics", Topic)):
     """A grouping of topics with a reading-minute allotment."""
 
     name: str
@@ -69,7 +71,7 @@ class Category:
 
 # ----------------------------------------------------------------------
 @dataclass(frozen=True, kw_only=True)
-class Profile:
+class Profile(Loadable, nested=("categories", Category)):
     """The reader's categories and daily reading limit."""
 
     categories: tuple[Category, ...] | list[Category]
