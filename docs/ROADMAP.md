@@ -26,7 +26,7 @@ This roadmap does not yet schedule every must-have story; those remaining are li
 | #   | Pull request                                                        | Stories      | Status                                                             |
 | --- | ------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------ |
 | 2   | Decision record: CLI framework                                      | A1           | Done ([#4](https://github.com/davidbrownell/DailyBriefing/pull/4)) |
-| 3   | Remove scaffolding sample files; CLI entry point with `--version`   | O1           |                                                                    |
+| 3   | Remove scaffolding sample files; CLI entry point with `--version`   | O1           | Done ([#5](https://github.com/davidbrownell/DailyBriefing/pull/5)) |
 | 4   | Configuration service: typed settings with documented defaults      | O4           |                                                                    |
 | 5   | Domain model (Category, Topic, Profile) with validation, no file IO | B1 AC1       |                                                                    |
 | 6   | Decision record: state store and locking                            | A1           |                                                                    |

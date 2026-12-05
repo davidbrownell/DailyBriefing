@@ -3,4 +3,9 @@
 from importlib.metadata import version
 
 
-__version__ = version("DailyBriefing")
+# ----------------------------------------------------------------------
+APP_NAME = "DailyBriefing"
+
+
+# ----------------------------------------------------------------------
+__version__ = version(APP_NAME)
