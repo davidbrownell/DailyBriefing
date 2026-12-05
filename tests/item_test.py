@@ -18,6 +18,7 @@ def _CreateItem(**kwargs: object) -> Item:
         **(
             {
                 "title": "Storm Update",
+                "summary": "Rain is coming.",
                 "url": "https://example.com/storm",
                 "published": datetime(2026, 12, 5, 7, 30, tzinfo=UTC),
                 "content": "Rain arrives tonight.",
@@ -40,6 +41,7 @@ def test_ValidItem():
 
     item = Item(
         title="Seahawks Win",
+        summary="The Seahawks won.",
         url="http://example.com/seahawks",
         published=published,
         content=b"%PDF-1.7",
@@ -50,6 +52,7 @@ def test_ValidItem():
 
     assert (
         item.title,
+        item.summary,
         item.url,
         item.published,
         item.content,
@@ -58,6 +61,7 @@ def test_ValidItem():
         item.author,
     ) == (
         "Seahawks Win",
+        "The Seahawks won.",
         "http://example.com/seahawks",
         published,
         b"%PDF-1.7",
@@ -72,6 +76,7 @@ def test_ValidItem():
     ("kwargs", "message"),
     [
         ({"title": 1}, "Item title must be a string, not 1."),
+        ({"summary": None}, "Item 'Storm Update': summary must be a string, not None."),
         ({"url": None}, "Item 'Storm Update': url must be a string, not None."),
         (
             {"published": "2026-12-05"},
@@ -95,6 +100,7 @@ def test_InvalidType(kwargs: dict[str, object], message: str):
     ("kwargs", "message"),
     [
         ({"title": " "}, "Item title must not be empty."),
+        ({"summary": ""}, "Item 'Storm Update': summary must not be empty."),
         (
             {"url": "ftp://example.com/storm"},
             "Item 'Storm Update': url must be an absolute http or https URL, not 'ftp://example.com/storm'.",

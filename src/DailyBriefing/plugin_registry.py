@@ -12,6 +12,7 @@ import pluggy
 from DailyBriefing import APP_NAME
 from DailyBriefing.finder import FinderSpec
 from DailyBriefing.plugin import PluginSpec
+from DailyBriefing.scorer import ScorerSpec
 
 
 # ----------------------------------------------------------------------
@@ -58,6 +59,7 @@ def DiscoverPlugins() -> PluginRegistry:
     manager = pluggy.PluginManager(APP_NAME)
     manager.add_hookspecs(PluginSpec)
     manager.add_hookspecs(FinderSpec)
+    manager.add_hookspecs(ScorerSpec)
 
     failures: dict[str, str] = {}
 
