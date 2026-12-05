@@ -9,7 +9,9 @@ from DailyBriefing.plugin_registry import DiscoverPlugins
 
 
 # ----------------------------------------------------------------------
-def test_NoPluginsInstalled():
+def test_NoPluginsInstalled(install_plugins):
+    install_plugins()
+
     registry = DiscoverPlugins()
 
     assert registry.manager.list_name_plugin() == []

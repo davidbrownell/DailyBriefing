@@ -28,6 +28,9 @@ classifiers = [
 DailyBriefing = "DailyBriefing.__main__:app"
 dailybriefing = "DailyBriefing.__main__:app"
 
+[project.entry-points."DailyBriefing.plugins"]
+fixture_finder = "DailyBriefing.plugins.fixture_finder"
+
 [project.license]
 text = "MIT"
 

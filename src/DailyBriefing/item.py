@@ -6,12 +6,13 @@ from dataclasses import dataclass
 from datetime import datetime
 from urllib.parse import urlsplit
 
+from DailyBriefing.loadable import Loadable
 from DailyBriefing.impl.validation import ValidateMinutes, ValidateText
 
 
 # ----------------------------------------------------------------------
 @dataclass(frozen=True, kw_only=True)
-class Item:
+class Item(Loadable):
     """Content and the metadata shown with it."""
 
     title: str
