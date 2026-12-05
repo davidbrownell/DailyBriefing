@@ -1,0 +1,268 @@
+name: "[Callable] CI+CD Workflow Impl"
+
+on:
+  workflow_call:
+    inputs:
+      operating_system_json_string:
+        type: string
+        description: "The operating systems to run the job on. Note that this is JSON content embedded within a string."
+        required: true
+
+      python_version_json_string:
+        type: string
+        description: "The Python versions to run the job with. Note that this is JSON content embedded within a string."
+        required: true
+
+      build_python_version:
+        type: string
+        description: "The python version used when creating the python package."
+        required: true
+
+      coverage_badge_gist_id:
+        type: string
+        description: "The ID of the Gist used to store coverage badge information. Code coverage information will not be persisted if this value is missing."
+        required: false
+
+      coverage_badge_gist_username:
+        type: string
+        description: "The username used to access the Gist used to store coverage badge information. The current GitHub user will be used if this value is not provided."
+        required: false
+
+    secrets:
+      MINISIGN_PRIVATE_KEY:
+        required: false
+        description: "Private key used to sign artifacts. Artifacts will not be signed if this value is missing."
+
+      PYPI_PUBLISH_TOKEN:
+        required: false
+        description: "Token used to publish packages to PyPi. Packages will not be published if this value is missing."
+
+      COVERAGE_BADGE_GIST_TOKEN:
+        required: false
+        description: "Token used to access the Gist used to store coverage badge information. Code coverage information will not be persisted if this value is missing."
+
+jobs:
+  # ----------------------------------------------------------------------
+  validate:
+    strategy:
+      fail-fast: false
+
+      matrix:
+        os: ${{ fromJson(inputs.operating_system_json_string) }}
+        python_version: ${{ fromJson(inputs.python_version_json_string) }}
+
+    name: Validate
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+
+    env:
+      COVERAGE_FILE: .coverage.${{ matrix.os }}.${{ matrix.python_version }}
+
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install uv and python
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python_version }}
+          enable-cache: true
+
+      - name: Run pre-commit scripts
+        run: uv run pre-commit run --verbose
+
+      - name: Validate Tests
+        run: uv run pytest
+
+      - name: Upload Coverage Data
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ env.COVERAGE_FILE }}
+          path: ${{ env.COVERAGE_FILE }}
+          include-hidden-files: true
+
+  # ----------------------------------------------------------------------
+  postprocess_coverage:
+    needs: validate
+
+    name: Postprocess Coverage Info
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    outputs:
+      coverage_total: ${{ steps.combine_coverage_data.outputs.coverage_total }}
+
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install uv and python
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Download Coverage Data
+        uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+
+      - name: Combine Coverage Data
+        id: combine_coverage_data
+        shell: bash
+        run: |
+          uv run coverage combine .
+          uv run coverage report --ignore-errors --show-missing --skip-covered
+          uv run coverage json --ignore-errors -o .coverage.json
+
+          total="$(uv run python -c "import json;print(json.load(open('.coverage.json'))['totals']['percent_covered_display'])")"
+          echo "coverage_total=${total}" >> "${GITHUB_OUTPUT}"
+          echo "**Total coverage:** ${total}%" >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Upload Combined Coverage Data
+        uses: actions/upload-artifact@v6
+        with:
+          name: .coverage.json
+          path: .coverage.json
+          include-hidden-files: true
+
+  # ----------------------------------------------------------------------
+  python_package:
+    needs: postprocess_coverage
+
+    name: Build Python Package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    outputs:
+      wheel_filename: ${{ steps.wheel_filename_and_version.outputs.wheel_filename }}
+      package_version: ${{ steps.wheel_filename_and_version.outputs.package_version }}
+
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install uv and python
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          python-version: ${{ inputs.build_python_version }}
+
+      - name: Update Version
+        run: uv run python -m AutoGitSemVer.scripts.UpdatePythonVersion ./pyproject.toml ./src --verbose
+
+      - name: Build Python Package
+        run: uv build
+
+      - name: Save Wheel Filename and Package Version
+        id: wheel_filename_and_version
+        shell: bash
+        run: |-
+          cd dist
+
+          shopt -s nullglob
+          wheels=(*.whl)
+          if [ "${#wheels[@]}" -ne 1 ]; then
+            echo "Expected exactly one wheel in dist, found ${#wheels[@]}: ${wheels[*]}" >&2
+            exit 1
+          fi
+
+          wheel_filename="${wheels[0]}"
+          echo "wheel_filename=${wheel_filename}" >> "${GITHUB_OUTPUT}"
+          echo "**Wheel Filename:** ${wheel_filename}" >> "${GITHUB_STEP_SUMMARY}"
+
+          package_version="$(uv run python -c "import DailyBriefing; print(DailyBriefing.__version__)")"
+          echo "package_version=${package_version}" >> "${GITHUB_OUTPUT}"
+          echo "**Package Version:** ${package_version}" >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Upload Python Package
+        uses: actions/upload-artifact@v6
+        with:
+          name: Python package
+          path: dist/**
+
+  # ----------------------------------------------------------------------
+  validate_python_package:
+    needs: python_package
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        os: ${{ fromJson(inputs.operating_system_json_string) }}
+        python_version: ${{ fromJson(inputs.python_version_json_string) }}
+
+    name: Validate Python Package
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+
+    env:
+      WHEEL_FILENAME: ${{ needs.python_package.outputs.wheel_filename }}
+      PACKAGE_VERSION: ${{ needs.python_package.outputs.package_version }}
+
+    permissions: {}
+
+    steps:
+      - name: Install uv and python
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python_version }}
+          enable-cache: false # No uv.lock or requirements.txt files, so nothing to cache on
+          ignore-empty-workdir: true
+
+      - name: Create a virtual environment (since pyproject.toml doesn't exist)
+        run: uv venv
+
+      - name: Download Python Package
+        uses: actions/download-artifact@v8
+        with:
+          name: Python package
+          path: dist
+
+      - name: Install Python Package
+        shell: bash
+        run: uv pip install dist/${WHEEL_FILENAME}
+
+      - name: Validate Python Package
+        shell: bash
+        run: uv run python -c "import os, DailyBriefing as package; assert package.__version__ == os.environ['PACKAGE_VERSION'], package.__version__"
+
+  # ----------------------------------------------------------------------
+  release:
+    needs: [postprocess_coverage, python_package, validate_python_package]
+
+    name: Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: write  # To tag the repository and create the release
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Has Release Changes?
+        id: has_release_changes
+        uses: dorny/paths-filter@v4
+        with:
+          filters: ./.github/release_sources.yaml
+
+      - name: Release
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.has_release_changes.outputs.src == 'true' }}
+        uses: ./.github/actions/release_impl
+        with:
+          wheel_filename: ${{ needs.python_package.outputs.wheel_filename }}
+          package_version: ${{ needs.python_package.outputs.package_version }}
+          coverage_total: ${{ needs.postprocess_coverage.outputs.coverage_total }}
+          minisign_private_key: ${{ secrets.MINISIGN_PRIVATE_KEY }}
+          pypi_publish_token: ${{ secrets.PYPI_PUBLISH_TOKEN }}
+          coverage_badge_gist_token: ${{ secrets.COVERAGE_BADGE_GIST_TOKEN }}
+          coverage_badge_gist_id: ${{ inputs.coverage_badge_gist_id }}
+          coverage_badge_gist_username: ${{ inputs.coverage_badge_gist_username }}
