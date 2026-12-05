@@ -8,7 +8,7 @@ from collections import Counter
 lazy from collections.abc import Sequence
 from dataclasses import dataclass
 
-from DailyBriefing.impl.loadable import Loadable
+from DailyBriefing.loadable import Loadable
 from DailyBriefing.impl.validation import ValidateMinutes, ValidateText
 
 

@@ -34,8 +34,8 @@ This roadmap does not yet schedule every must-have story; those remaining are li
 | 8   | Decision record: profile file format                                | A1           | Done ([#9](https://github.com/davidbrownell/DailyBriefing/pull/9))   |
 | 9   | Profile loading: clear errors, fallback to last valid profile       | B2           | Done ([#9](https://github.com/davidbrownell/DailyBriefing/pull/9))   |
 | 10  | Item model and reading-time estimate with configurable speed        | F2 AC3       | Done ([#10](https://github.com/davidbrownell/DailyBriefing/pull/10)) |
-| 11  | Decision record: plug-in discovery                                  | A1           |                                                                      |
-| 12  | Plug-in contracts with availability check; registry; `plugins list` | N1, N2       |                                                                      |
+| 11  | Decision record: plug-in discovery                                  | A1           | Done ([#11](https://github.com/davidbrownell/DailyBriefing/pull/11)) |
+| 12  | Plug-in contracts with availability check; registry; `plugins list` | N1, N2       | Done ([#11](https://github.com/davidbrownell/DailyBriefing/pull/11)) |
 | 13  | Fixture finder reading candidates from a local file                 | N4           |                                                                      |
 | 14  | Fixed stand-in scorer                                               | N4 AC1       |                                                                      |
 | 15  | Naive selection: highest-scoring items up to the daily limit        | F2 AC1       |                                                                      |

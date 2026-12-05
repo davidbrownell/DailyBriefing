@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from DailyBriefing.impl.loadable import Loadable
+from DailyBriefing.loadable import Loadable
 
 
 # ----------------------------------------------------------------------
