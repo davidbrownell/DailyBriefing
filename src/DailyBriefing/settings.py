@@ -4,7 +4,7 @@
 
 from dataclasses import dataclass, field, fields
 
-from DailyBriefing.impl.loadable import Loadable
+from DailyBriefing.loadable import Loadable
 
 
 # ----------------------------------------------------------------------
