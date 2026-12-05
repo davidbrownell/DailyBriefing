@@ -1,6 +1,6 @@
 # Personal Daily Reading Curator — Requirements (User Stories)
 
-Version 0.3 · Draft · 2026-12-05
+Version 0.4 · Approved · 2026-12-05
 
 ## 1. Purpose
 
@@ -13,7 +13,7 @@ The Curator finds and selects content that fits the reader's interests and packa
 | **Reader** | Reads the daily digest and gives feedback. The main beneficiary. |
 | **Operator** | Installs, configures, and runs the system on a host. Often the same person as the reader. |
 | **Developer** | Builds and maintains the core. |
-| **Plug-in author** | Adds support for new content sources, reading devices, output formats, or delivery methods. |
+| **Plug-in author** | Adds support for new content sources, feedback methods, output formats, delivery methods, scoring methods, AI providers, text extraction methods, or notification channels. |
 
 ## 3. Definitions
 
@@ -26,7 +26,7 @@ The Curator finds and selects content that fits the reader's interests and packa
 | **Digest** | One day's output: a selected, ordered set of items within the daily limit. Each digest has a unique ID. |
 | **Domain status** | *approved*, *on trial*, or *blocked*. |
 | **Action mark** | A way to act on an item that is built into the digest: printed text the reader can highlight, an email link, or a web link. |
-| **Finder / Collector / Renderer / Delivery target** | Plug-in types that find content, collect feedback, produce output formats, and move output to devices, respectively. |
+| **Plug-in types** | *Finder* finds content. *Collector* collects feedback. *Renderer* produces an output format. *Delivery target* moves output to a device. *Scorer* scores items. *AI provider* gives access to an AI model. *Text extractor* extracts clean full text. *Notifier* sends notifications through a channel. |
 | **Build / Sync** | Build = full daily run. Sync = collect and apply feedback only. |
 
 ## 4. Priorities
@@ -350,7 +350,7 @@ As an operator, I want recurring service costs kept under a monthly limit I set 
 ### Epic N — Extensibility and maintenance
 
 **US-N1 · Add plug-ins without core changes (M)**
-As a plug-in author, I want documented contracts for finders, collectors, renderers, and delivery targets, so that I can add support for new sources and devices without changing the core.
+As a plug-in author, I want documented contracts for every plug-in type, so that I can add support for new sources, devices, and services without changing the core.
 - AC1: A new plug-in can be added and used with no core code changes.
 - AC2: Each plug-in provides an availability check and declares its configuration and credential needs.
 
