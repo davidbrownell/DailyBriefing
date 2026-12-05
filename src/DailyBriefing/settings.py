@@ -23,6 +23,9 @@ class Settings(Loadable):
     daily_limit_tolerance_percent: int = _Setting(5, 0)
     """How far a digest may exceed the daily limit."""  # (US-F2 AC2).
 
+    search_window_hours: int = _Setting(24, 1)
+    """How far back from the build's start finders look for candidates."""
+
     reading_speed_words_per_minute: int = _Setting(238, 1)
     """Speed used for reading-time estimates; the default is the average adult rate for non-fiction."""  # (US-F2 AC3).
 

@@ -38,6 +38,7 @@ class Branch(Loadable, nested=("leaves", Leaf)):
 @dataclass(frozen=True, kw_only=True)
 class Tree(Loadable, nested=("branches", Branch)):
     branches: list[Branch]
+    root: Leaf = field(default_factory=Leaf)
 
 
 # ----------------------------------------------------------------------
@@ -104,6 +105,11 @@ def test_LoadNestedContentWithDefaults(tmp_path: Path, filename: str, content: s
             Branch(title="b"),
         ],
     )
+
+
+# ----------------------------------------------------------------------
+def test_FromMappingNestedMapping():
+    assert Tree.FromMapping({"branches": [], "root": {"count": 2}}) == Tree(branches=[], root=Leaf(count=2))
 
 
 # ----------------------------------------------------------------------
@@ -224,6 +230,7 @@ def test_LoadErrorsNameThePath(tmp_path: Path, content: str, error_type: type[Ex
         ),
         (Tree, {"branches": [{}]}, ValueError, "Missing required fields in branches[0]: title."),
         (Branch, {"title": "a", "leaves": "x"}, TypeError, "leaves must be a list, not 'x'."),
+        (Tree, {"branches": [], "root": {"color": "red"}}, ValueError, "Unknown fields in root: color."),
     ],
     ids=[
         "not-mapping",
@@ -233,6 +240,7 @@ def test_LoadErrorsNameThePath(tmp_path: Path, content: str, error_type: type[Ex
         "nested-unknown-field",
         "nested-missing-field",
         "nested-not-list",
+        "nested-mapping-unknown-field",
     ],
 )
 def test_FromMappingInvalid(cls: type[Loadable], values: object, error_type: type[Exception], message: str):
