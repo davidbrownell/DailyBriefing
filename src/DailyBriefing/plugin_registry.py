@@ -10,6 +10,7 @@ from typing import cast
 import pluggy
 
 from DailyBriefing import APP_NAME
+from DailyBriefing.delivery_target import DeliveryTargetSpec
 from DailyBriefing.finder import FinderSpec
 from DailyBriefing.plugin import PluginSpec
 from DailyBriefing.renderer import RendererSpec
@@ -62,6 +63,7 @@ def DiscoverPlugins() -> PluginRegistry:
     manager.add_hookspecs(FinderSpec)
     manager.add_hookspecs(ScorerSpec)
     manager.add_hookspecs(RendererSpec)
+    manager.add_hookspecs(DeliveryTargetSpec)
 
     failures: dict[str, str] = {}
 

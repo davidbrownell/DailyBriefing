@@ -40,7 +40,7 @@ This roadmap does not yet schedule every must-have story; those remaining are li
 | 14  | Fixed stand-in scorer                                               | N4 AC1       | Done ([#13](https://github.com/davidbrownell/DailyBriefing/pull/13)) |
 | 15  | Naive selection: highest-scoring items up to the daily limit        | F2 AC1       | Done ([#14](https://github.com/davidbrownell/DailyBriefing/pull/14)) |
 | 16  | Minimal HTML renderer: contents, reading times, item metadata       | H1, H2       | Done ([#16](https://github.com/davidbrownell/DailyBriefing/pull/16)) |
-| 17  | Synced-folder delivery target                                       | I1           |                                                                      |
+| 17  | Synced-folder delivery target                                       | I1           | Done ([#17](https://github.com/davidbrownell/DailyBriefing/pull/17)) |
 | 18  | `build` command connecting the stages; first end-to-end digest      | L4 (partial) |                                                                      |
 
 ## Phase 2: Curation depth
