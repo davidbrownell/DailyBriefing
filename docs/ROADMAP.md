@@ -28,7 +28,7 @@ This roadmap does not yet schedule every must-have story; those remaining are li
 | 2   | Decision record: CLI framework                                      | A1           | Done ([#4](https://github.com/davidbrownell/DailyBriefing/pull/4)) |
 | 3   | Remove scaffolding sample files; CLI entry point with `--version`   | O1           | Done ([#5](https://github.com/davidbrownell/DailyBriefing/pull/5)) |
 | 4   | Configuration service: typed settings with documented defaults      | O4           | Done ([#6](https://github.com/davidbrownell/DailyBriefing/pull/6)) |
-| 5   | Domain model (Category, Topic, Profile) with validation, no file IO | B1 AC1       |                                                                    |
+| 5   | Domain model (Category, Topic, Profile) with validation, no file IO | B1 AC1       | Done ([#7](https://github.com/davidbrownell/DailyBriefing/pull/7)) |
 | 6   | Decision record: state store and locking                            | A1           |                                                                    |
 | 7   | Local state store with cross-process locking                        | N6, M1 AC3   |                                                                    |
 | 8   | Decision record: profile file format                                | A1           |                                                                    |
