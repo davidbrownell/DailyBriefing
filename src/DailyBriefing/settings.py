@@ -34,6 +34,9 @@ class Settings:
     action_mark_validity_days: int = _Setting(30, 1)
     """How long action marks in a digest are honored."""  # (US-J2 AC2).
 
+    state_lock_timeout_seconds: int = _Setting(30, 1)
+    """How long a run waits for another run to release the state store."""  # (US-N6).
+
     # ----------------------------------------------------------------------
     def __post_init__(self) -> None:
         for setting in fields(self):

@@ -37,6 +37,7 @@ def test_Defaults():
         "daily_limit_tolerance_percent": 5,
         "digest_retention_days": 365,
         "action_mark_validity_days": 30,
+        "state_lock_timeout_seconds": 30,
     }
 
 
@@ -193,6 +194,7 @@ def test_NonIntegerValue(settings_file: Path):
         ("daily_limit_tolerance_percent", 0),
         ("digest_retention_days", 1),
         ("action_mark_validity_days", 1),
+        ("state_lock_timeout_seconds", 1),
     ],
 )
 def test_ValueBelowMinimum(name: str, minimum: int):

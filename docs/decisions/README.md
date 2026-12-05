@@ -14,3 +14,4 @@ Each record captures one choice to reuse an existing component or to build one (
 |---|---|---|
 | [0001](0001-cli-framework.md) | CLI framework | Accepted |
 | [0002](0002-settings-file-formats.md) | Settings file formats | Accepted |
+| [0003](0003-state-store-and-locking.md) | State store and locking | Accepted |
