@@ -2,10 +2,12 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import UTC, datetime
 
 import pytest
 
 from DailyBriefing import plugin_registry
+from DailyBriefing.item import Item
 from DailyBriefing.plugin import hookimpl
 
 
@@ -20,6 +22,31 @@ class _FakeEntryPoint:
             raise self.target
 
         return self.target
+
+
+# ----------------------------------------------------------------------
+@pytest.fixture
+def make_item() -> Callable[..., Item]:
+    """Create a valid item, overriding only the fields a test cares about."""
+
+    def Make(
+        *,
+        title: str = "Title",
+        summary: str = "Summary.",
+        published: datetime = datetime(2026, 12, 5, tzinfo=UTC),
+        reading_minutes: int = 2,
+    ) -> Item:
+        return Item(
+            title=title,
+            summary=summary,
+            url="https://example.com/item",
+            published=published,
+            content="Content.",
+            media_type="text/plain",
+            reading_minutes=reading_minutes,
+        )
+
+    return Make
 
 
 # ----------------------------------------------------------------------

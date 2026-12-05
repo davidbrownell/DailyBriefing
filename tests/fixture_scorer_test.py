@@ -2,7 +2,7 @@
 
 import math
 
-from datetime import UTC, datetime
+from collections.abc import Callable
 
 import pytest
 
@@ -10,19 +10,6 @@ from DailyBriefing.item import Item
 from DailyBriefing.plugin_registry import DiscoverPlugins
 from DailyBriefing.plugins import fixture_scorer
 from DailyBriefing.plugins.fixture_scorer import ScoreItems, Settings
-
-
-# ----------------------------------------------------------------------
-def _CreateItem(summary: str) -> Item:
-    return Item(
-        title="Title",
-        summary=summary,
-        url="https://example.com/item",
-        published=datetime(2026, 12, 5, tzinfo=UTC),
-        content="Content.",
-        media_type="text/plain",
-        reading_minutes=2,
-    )
 
 
 # ----------------------------------------------------------------------
@@ -35,17 +22,17 @@ def test_InstalledAndAvailable():
 
 
 # ----------------------------------------------------------------------
-def test_ScoresBySummaryWithDefault():
+def test_ScoresBySummaryWithDefault(make_item: Callable[..., Item]):
     settings = Settings.FromMapping({"score": 0.25, "scores": {"Summary A": 1, "Summary C": 0}})
 
-    items = [_CreateItem(f"Summary {name}") for name in ("A", "B", "C")]
+    items = [make_item(summary=f"Summary {name}") for name in ("A", "B", "C")]
 
     assert ScoreItems(items, settings) == [1, 0.25, 0]
 
 
 # ----------------------------------------------------------------------
-def test_DefaultSettings():
-    assert ScoreItems([_CreateItem("Summary")], Settings()) == [0.5]
+def test_DefaultSettings(make_item: Callable[..., Item]):
+    assert ScoreItems([make_item()], Settings()) == [0.5]
 
 
 # ----------------------------------------------------------------------
