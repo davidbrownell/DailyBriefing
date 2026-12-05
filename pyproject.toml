@@ -11,7 +11,10 @@ description = "Generate a daily briefing based on personal interests for offline
 readme = "README.md"
 authors = [{ name = "Dave Brownell", email = "github@DavidBrownell.com" }]
 requires-python = ">= 3.15"
-dependencies = ["typer>=0.29.3"]
+dependencies = [
+    "pyyaml>=6.0.4",
+    "typer>=0.29.3",
+]
 classifiers = [
     "Operating System :: MacOS",
     "Operating System :: Microsoft :: Windows",
@@ -45,6 +48,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
     "ty>=1.2.0",
+    "types-pyyaml>=6.0.12.20261122",
 ]
 
 [tool.pytest.ini_options]

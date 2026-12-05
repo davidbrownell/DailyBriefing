@@ -167,13 +167,14 @@ The command-line interface is the single entry point for every operation and que
 
 ## 8. Decision records
 
-Each reuse-or-build choice (US-A1 AC1) is recorded in [docs/decisions](decisions/README.md) in its own pull request immediately before the first code that depends on it. Decisions expected early:
+Each reuse-or-build choice (US-A1 AC1) is recorded in [docs/decisions](decisions/README.md) no later than the pull request containing the first code that depends on it. Decisions expected early:
 
 | Decision                        | Needed by                            |
 | ------------------------------- | ------------------------------------ |
 | Profile file format             | Profile loading                      |
 | Plug-in discovery mechanism     | Plug-in registry                     |
 | CLI framework                   | First CLI command                    |
+| Settings file formats           | Configuration service                |
 | State store and locking         | Profile loading (last valid profile) |
 | Text extraction component       | Extract stage                        |
 | Near-duplicate detection method | Merge stage                          |
