@@ -33,17 +33,22 @@ def make_item() -> Callable[..., Item]:
         *,
         title: str = "Title",
         summary: str = "Summary.",
+        url: str = "https://example.com/item",
         published: datetime = datetime(2026, 12, 5, tzinfo=UTC),
+        content: str = "Content.",
+        media_type: str = "text/plain",
         reading_minutes: int = 2,
+        author: str | None = None,
     ) -> Item:
         return Item(
             title=title,
             summary=summary,
-            url="https://example.com/item",
+            url=url,
             published=published,
-            content="Content.",
-            media_type="text/plain",
+            content=content,
+            media_type=media_type,
             reading_minutes=reading_minutes,
+            author=author,
         )
 
     return Make
