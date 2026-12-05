@@ -30,6 +30,7 @@ dailybriefing = "DailyBriefing.__main__:app"
 
 [project.entry-points."DailyBriefing.plugins"]
 fixture_finder = "DailyBriefing.plugins.fixture_finder"
+fixture_scorer = "DailyBriefing.plugins.fixture_scorer"
 
 [project.license]
 text = "MIT"

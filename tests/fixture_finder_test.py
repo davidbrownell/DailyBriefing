@@ -23,6 +23,7 @@ _END = datetime(2026, 12, 6, tzinfo=UTC)
 def _CreateItem(title: str, published: datetime) -> Item:
     return Item(
         title=title,
+        summary="Summary.",
         url="https://example.com/item",
         published=published,
         content="Content.",
@@ -44,15 +45,15 @@ _ITEMS = """\
     topics:
       - name: weather
         items:
-          - {title: Before, url: "https://example.com/item", published: 2026-12-04T23:59:59Z, content: Content., media_type: text/plain, reading_minutes: 2}
-          - {title: Start, url: "https://example.com/item", published: 2026-12-05T00:00:00Z, content: Content., media_type: text/plain, reading_minutes: 2}
-          - {title: End, url: "https://example.com/item", published: 2026-12-06T00:00:00Z, content: Content., media_type: text/plain, reading_minutes: 2}
+          - {title: Before, summary: Summary., url: "https://example.com/item", published: 2026-12-04T23:59:59Z, content: Content., media_type: text/plain, reading_minutes: 2}
+          - {title: Start, summary: Summary., url: "https://example.com/item", published: 2026-12-05T00:00:00Z, content: Content., media_type: text/plain, reading_minutes: 2}
+          - {title: End, summary: Summary., url: "https://example.com/item", published: 2026-12-06T00:00:00Z, content: Content., media_type: text/plain, reading_minutes: 2}
       - name: Traffic
         items:
-          - {title: Other Topic, url: "https://example.com/item", published: 2026-12-05T08:00:00Z, content: Content., media_type: text/plain, reading_minutes: 2}
+          - {title: Other Topic, summary: Summary., url: "https://example.com/item", published: 2026-12-05T08:00:00Z, content: Content., media_type: text/plain, reading_minutes: 2}
       - name: WEATHER
         items:
-          - {title: Later, url: "https://example.com/item", published: 2026-12-05T23:59:59Z, content: Content., media_type: text/plain, reading_minutes: 2}
+          - {title: Later, summary: Summary., url: "https://example.com/item", published: 2026-12-05T23:59:59Z, content: Content., media_type: text/plain, reading_minutes: 2}
     """
 
 
@@ -60,10 +61,10 @@ _ITEMS = """\
 def test_InstalledAndAvailable():
     registry = DiscoverPlugins()
 
-    assert registry.manager.list_name_plugin() == [("fixture_finder", fixture_finder)]
+    assert registry.manager.get_plugin("fixture_finder") is fixture_finder
     assert registry.failures == {}
     assert registry.CheckAvailability("fixture_finder") is None
-    assert registry.manager.hook.DeclareSettings() == [Settings]
+    assert Settings in registry.manager.hook.DeclareSettings()
 
 
 # ----------------------------------------------------------------------

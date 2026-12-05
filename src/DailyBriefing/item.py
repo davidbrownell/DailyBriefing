@@ -18,6 +18,9 @@ class Item(Loadable):
     title: str
     """Headline shown in the contents and above the content."""  # (US-H1 AC2).
 
+    summary: str
+    """Short description of the content."""
+
     url: str
     """Absolute http or https link to the original."""  # (US-H1 AC2).
 
@@ -41,6 +44,8 @@ class Item(Loadable):
         ValidateText("Item title", self.title)
 
         context = f"Item '{self.title}'"
+
+        ValidateText(f"{context}: summary", self.summary)
 
         if type(self.url) is not str:
             msg = f"{context}: url must be a string, not {self.url!r}."
