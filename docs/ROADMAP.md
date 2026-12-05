@@ -10,38 +10,38 @@ This roadmap does not yet schedule every must-have story; those remaining are li
 
 1. **One concern per PR:** a decision (docs), a refactor, or a behavior change. Never mixed.
 2. **Size:** roughly 400 changed lines or fewer, excluding tests. Larger work is split along acceptance criteria.
-3. **Traceability:** the description names the story and AC IDs it covers (e.g. US-F3 AC1). Each PR links a GitHub issue.
+3. **Traceability:** the description names the story and AC IDs it covers (e.g. US-F3 AC1).
 4. **Decisions just in time:** a component's [decision record](decisions/README.md) lands in its own docs-only PR immediately before the code that uses it.
 5. **`main` always works:** CI passes, coverage stays at or above the configured threshold, and the CLI runs.
-6. **Progress tracking:** each PR sets its own row's status to `Done (#<PR number>)`. The first row without a status is the next PR.
+6. **Progress tracking:** each PR sets its own row's status to `Done ([#<PR number>](https://github.com/davidbrownell/DailyBriefing/pull/<PR number>))`. The first row without a status is the next PR.
 
 ## Phase 0: Architecture
 
-| #   | Pull request                                       | Stories    | Status    |
-| --- | -------------------------------------------------- | ---------- | --------- |
-| 1   | Architecture overview and decision-record template | A1, A3, N1 | Done (#3) |
+| #   | Pull request                                       | Stories    | Status                                                             |
+| --- | -------------------------------------------------- | ---------- | ------------------------------------------------------------------ |
+| 1   | Architecture overview and decision-record template | A1, A3, N1 | Done ([#3](https://github.com/davidbrownell/DailyBriefing/pull/3)) |
 
 ## Phase 1: Walking skeleton (offline)
 
-| #   | Pull request                                                        | Stories      | Status |
-| --- | ------------------------------------------------------------------- | ------------ | ------ |
-| 2   | Decision record: CLI framework                                      | A1           |        |
-| 3   | Remove scaffolding sample files; CLI entry point with `--version`   | O1           |        |
-| 4   | Configuration service: typed settings with documented defaults      | O4           |        |
-| 5   | Domain model (Category, Topic, Profile) with validation, no file IO | B1 AC1       |        |
-| 6   | Decision record: state store and locking                            | A1           |        |
-| 7   | Local state store with cross-process locking                        | N6, M1 AC3   |        |
-| 8   | Decision record: profile file format                                | A1           |        |
-| 9   | Profile loading: clear errors, fallback to last valid profile       | B2           |        |
-| 10  | Item model and reading-time estimate with configurable speed        | F2 AC3       |        |
-| 11  | Decision record: plug-in discovery                                  | A1           |        |
-| 12  | Plug-in contracts with availability check; registry; `plugins list` | N1, N2       |        |
-| 13  | Fixture finder reading candidates from a local file                 | N4           |        |
-| 14  | Fixed stand-in scorer                                               | N4 AC1       |        |
-| 15  | Naive selection: highest-scoring items up to the daily limit        | F2 AC1       |        |
-| 16  | Minimal HTML renderer: contents, reading times, item metadata       | H1, H2       |        |
-| 17  | Synced-folder delivery target                                       | I1           |        |
-| 18  | `build` command connecting the stages; first end-to-end digest      | L4 (partial) |        |
+| #   | Pull request                                                        | Stories      | Status                                                             |
+| --- | ------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------ |
+| 2   | Decision record: CLI framework                                      | A1           | Done ([#4](https://github.com/davidbrownell/DailyBriefing/pull/4)) |
+| 3   | Remove scaffolding sample files; CLI entry point with `--version`   | O1           |                                                                    |
+| 4   | Configuration service: typed settings with documented defaults      | O4           |                                                                    |
+| 5   | Domain model (Category, Topic, Profile) with validation, no file IO | B1 AC1       |                                                                    |
+| 6   | Decision record: state store and locking                            | A1           |                                                                    |
+| 7   | Local state store with cross-process locking                        | N6, M1 AC3   |                                                                    |
+| 8   | Decision record: profile file format                                | A1           |                                                                    |
+| 9   | Profile loading: clear errors, fallback to last valid profile       | B2           |                                                                    |
+| 10  | Item model and reading-time estimate with configurable speed        | F2 AC3       |                                                                    |
+| 11  | Decision record: plug-in discovery                                  | A1           |                                                                    |
+| 12  | Plug-in contracts with availability check; registry; `plugins list` | N1, N2       |                                                                    |
+| 13  | Fixture finder reading candidates from a local file                 | N4           |                                                                    |
+| 14  | Fixed stand-in scorer                                               | N4 AC1       |                                                                    |
+| 15  | Naive selection: highest-scoring items up to the daily limit        | F2 AC1       |                                                                    |
+| 16  | Minimal HTML renderer: contents, reading times, item metadata       | H1, H2       |                                                                    |
+| 17  | Synced-folder delivery target                                       | I1           |                                                                    |
+| 18  | `build` command connecting the stages; first end-to-end digest      | L4 (partial) |                                                                    |
 
 ## Phase 2: Curation depth
 
