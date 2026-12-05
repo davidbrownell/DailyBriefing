@@ -12,3 +12,4 @@ Each record captures one choice to reuse an existing component or to build one (
 
 | # | Title | Status |
 |---|---|---|
+| [0001](0001-cli-framework.md) | CLI framework | Accepted |
